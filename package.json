@@ -1,0 +1,30 @@
+{
+  "name": "@otty/root",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.20.0",
+  "scripts": {
+    "dev": "pnpm --filter reader dev",
+    "dev:web": "pnpm --filter reader dev -- --web",
+    "lint": "pnpm --filter reader lint",
+    "lint:fix": "pnpm --filter reader lint -- --fix",
+    "typecheck": "pnpm --filter reader typecheck",
+    "format": "pnpm --filter reader format",
+    "format:write": "pnpm --filter reader format:write"
+  },
+  "devDependencies": {
+    "@react-native-community/eslint-config": "^3.2.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-import-resolver-typescript": "^3.10.1",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.1.0-rc.0",
+    "eslint-plugin-react-native": "^4.1.0",
+    "eslint-plugin-react-native-a11y": "^3.4.3",
+    "prettier": "^3.3.3",
+    "typescript": "~5.3.3"
+  }
+}

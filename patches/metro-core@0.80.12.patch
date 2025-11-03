@@ -1,0 +1,9 @@
+diff --git a/private/canonicalize.js b/private/canonicalize.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..4c59be1bed7b4fe4681dfe77c77c6c8a7b770484
+--- /dev/null
++++ b/private/canonicalize.js
+@@ -0,0 +1,3 @@
++"use strict";
++
++module.exports = require("../src/canonicalize");

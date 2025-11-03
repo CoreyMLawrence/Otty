@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  - services/*
+  - infra/*
+
+nodeLinker: hoisted
+
+patchedDependencies:
+  metro-core@0.80.12: patches/metro-core@0.80.12.patch
