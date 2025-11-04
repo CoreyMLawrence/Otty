@@ -1,56 +1,70 @@
-# Otty Monorepo (Fresh Start â€“ 2025-11-03)
+# Otty Monorepo (Fresh Start - 2025-11-03)
 
-This repository has been reset to a minimal Expo SDK 51 workspace that keeps future multi-app plans intact. The goal is to provide a clean foundation for rebuilding the reader experience while preserving the AI-assisted workflow documented in `plan.md`.
+This repo now hosts the clean Expo SDK 51 baseline plus the initial ingestion scaffolding outlined in the Fresh Start Plan.
 
-## Whatâ€™s Included
-- **pnpm workspace** with root-level tooling (TypeScript project references, ESLint, Prettier).
-- **`apps/reader`**: Expo Router project (SDK 51) configured for native and web targets.
-- **Baseline scripts** for linting, type-checking, formatting, and running Expo in dev mode.
+## What’s Included
+- **Expo reader app** in `apps/reader` with Expo Router and strict TypeScript.
+- **Supabase schema** migrations (`infra/supabase`) covering books, chapters, segments, captions, and audio assets (all under the `content` schema).
+- **Shared API client** (`packages/api-client`) exposing typed Supabase helpers.
+- **Ingest pipeline CLI** (`services/pipeline`) with Gutenberg download + LibriVox metadata fetch modules.
 
 ## Prerequisites
 - Node.js 20+
 - pnpm 10+
-- Optional: Expo Go or iOS/Android simulators for native testing.
+- Supabase CLI (`npm install -g supabase`)
+- Optional: Expo Go / device simulators, ffmpeg (needed once audio normalisation lands)
 
-## Getting Started
-1. Install dependencies:
-   ```sh
-   pnpm install
-   ```
-2. Start the reader app (native or web):
-   ```sh
-   pnpm dev
-   # or explicitly run the web build
-   pnpm dev:web
-   ```
-3. Run quality checks:
-   ```sh
-   pnpm lint       # surfaces warnings from the Expo template
-   pnpm lint:fix   # lint with automatic fixes where possible
-   pnpm typecheck  # strict TypeScript project references
-   pnpm format     # verify Prettier formatting
-   pnpm format:write
-   ```
+## Core Scripts
+All commands run from the repo root.
 
-Pass `-- --web --clear` to `pnpm dev` when you need a cold web start:
 ```sh
-pnpm dev -- --web --clear
+pnpm install          # install dependencies
+pnpm dev              # Expo development server
+pnpm dev -- --web --clear  # cold-start Expo web
+pnpm lint             # lint reader app
+pnpm lint:fix
+pnpm typecheck        # typecheck api-client, pipeline, reader
+pnpm format
+pnpm format:write
+pnpm --filter @otty/pipeline dev    # run pipeline CLI in watch mode
+pnpm --filter @otty/pipeline build  # bundle the CLI with tsup
 ```
 
+## Supabase Workflow
+1. Export `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (or place them in an `.env` file sourced before running pipelines).
+2. Apply migrations:
+   ```sh
+   supabase db push --file infra/supabase/migrations/0001_create_content_schema.sql
+   ```
+3. Whenever the schema changes, rebuild the generated types:
+   ```sh
+   pnpm --filter @otty/api-client run generate
+   ```
+
+## Ingest CLI (Phase 1 Scaffold)
+The CLI currently focuses on text normalisation and metadata fetching; audio processing, segmentation, and caption uploads are upcoming.
+
+```sh
+# list supported ingest catalog entries
+pnpm --filter @otty/pipeline dev -- catalog
+
+# dry-run ingest (downloads Gutenberg + LibriVox data, skips Supabase writes)
+pnpm --filter @otty/pipeline dev -- ingest --book pride --dry-run
+
+# full ingest (requires Supabase service credentials)
+pnpm --filter @otty/pipeline dev -- ingest --book carol
+```
+
+Modules in play:
+- `downloadGutenbergBook` – fetches plain text, strips license boilerplate, drafts naive chapters.
+- `fetchLibriVoxAudio` – loads LibriVox JSON feed for per-section metadata.
+- Supabase persistence currently upserts book + chapter skeletons; segment/audio persistence is stubbed for the next increment.
+
 ## Workspace Layout
-- `apps/reader/` â€“ Expo Router app scaffold (tabs template) aligned to Expo SDK 51.
-- `packages/`, `services/`, `infra/` â€“ reserved for future shared modules, pipelines, and infrastructure per the Fresh Start plan.
-- `plan.md` â€“ master playbook; keep it authoritative for upcoming tasks.
-- `backup/` â€“ temporary copies of preserved documentation.
+- `apps/reader/` – Expo Router tabs template.
+- `packages/api-client/` – Supabase typed client + generator script.
+- `services/pipeline/` – ingestion CLI code.
+- `infra/supabase/` – SQL migrations and schema documentation.
+- `plan.md` – source of truth for sequencing.
 
-## Tooling Notes
-- `tsconfig.base.json` extends Expoâ€™s base config and is referenced by workspace packages.
-- `.eslintrc.cjs` centralizes lint rules; warnings from template components are left as-is to keep the scaffold untouched.
-- `prettier.config.cjs` standardizes formatting; `.prettierignore` keeps generated artifacts out of scope.
-
-## Next Steps
-- Reintroduce domain-specific packages (Supabase schema, ingest CLI, etc.) following `plan.md`.
-- Flesh out Expo Router routes under `apps/reader/app`.
-- Restore CI/CD, service workers, and media pipelines once the base app is verified.
-
-Refer to **Fresh Start Plan (2025-11-03)** in `plan.md` for the sequenced backlog beyond this scaffold.
+See `plan.md` for the remaining backlog (Mux, forced alignment, segmentation heuristics, service worker, analytics, etc.).

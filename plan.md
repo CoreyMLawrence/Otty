@@ -63,6 +63,14 @@ Audio: LibriVox recordings for each.
 
 Tasks
 
+Progress checkpoint (2025-11-03):
+- [x] Scaffolded Supabase `content` schema (books, chapters, segments, captions, audio assets).
+- [x] Added typed Supabase client package for shared access.
+- [x] Created ingest CLI skeleton (Gutenberg normalisation + LibriVox metadata, book/chapter upserts).
+- [ ] Implement text segmentation with timing metadata.
+- [ ] Integrate audio downloads, loudness normalisation, and upload to storage/Mux.
+- [ ] Run WhisperX forced alignment and persist captions/segments fully.
+
 Write a CLI that:
 
 Downloads Gutenberg text

@@ -8,7 +8,7 @@
     "dev:web": "pnpm --filter reader dev -- --web",
     "lint": "pnpm --filter reader lint",
     "lint:fix": "pnpm --filter reader lint -- --fix",
-    "typecheck": "pnpm --filter reader typecheck",
+    "typecheck": "pnpm --filter @otty/api-client typecheck && pnpm --filter @otty/pipeline typecheck && pnpm --filter reader typecheck",
     "format": "pnpm --filter reader format",
     "format:write": "pnpm --filter reader format:write"
   },

@@ -1,0 +1,26 @@
+{
+  "name": "@otty/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "otty-pipeline": "dist/cli.js"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsup src/cli.ts --out-dir dist --format esm,cjs --dts --clean",
+    "typecheck": "tsc --project tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@otty/api-client": "workspace:*",
+    "commander": "^12.1.0",
+    "p-limit": "^5.0.0",
+    "undici": "^6.19.8",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "rimraf": "^6.0.1",
+    "tsup": "^8.1.0",
+    "tsx": "^4.16.2"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@otty/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "clean": "rimraf dist",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "generate": "supabase gen types typescript --schema content --linked > src/generated/database.types.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.46.1"
+  },
+  "devDependencies": {
+    "tsup": "^8.1.0",
+    "rimraf": "^6.0.1"
+  }
+}
